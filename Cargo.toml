@@ -1,0 +1,28 @@
+[package]
+name = "javamc"
+version = "0.1.0"
+edition = "2024"
+authors = ["Drew Chase"]
+description = "Cross-platform CLI to download and run the official Mojang Java runtimes bundled with Minecraft."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/drew-chase/javamc"
+homepage = "https://github.com/drew-chase/javamc"
+keywords = ["minecraft", "java", "jre", "downloader", "cli"]
+categories = ["command-line-utilities", "games"]
+
+[[bin]]
+name = "javamc"
+path = "src/main.rs"
+
+[dependencies]
+piston-mc = { version = "0.1.5-beta", features = ["downloads", "log", "java"] }
+clap = { version = "4.6.1", features = ["color", "unicode", "help", "error-context", "usage", "string", "suggestions", "wrap_help", "derive"] }
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros", "process"] }
+simple_download_utility = { version = "0.1.1" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"
